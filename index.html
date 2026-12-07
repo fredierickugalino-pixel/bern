@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bernadette ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffb6c9, #ffe0eb, #ffb6d5);
+        }
+
+        .container {
+            text-align: center;
+            padding: 35px 25px;
+            width: 90%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 2px solid white;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255, 70, 130, 0.25);
+            z-index: 2;
+            animation: appear 1.5s ease;
+        }
+
+        h1 {
+            color: #e84378;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #c94b78;
+            margin-bottom: 22px;
+            font-size: 1rem;
+        }
+
+        .photo {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 7px solid white;
+            box-shadow: 0 5px 25px #f28aaa;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            color: #e52e70;
+            font-size: 1.65rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .hearts {
+            font-size: 28px;
+            letter-spacing: 8px;
+            margin: 15px 0;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        button {
+            border: none;
+            background: #ff5c93;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e83272;
+            transform: scale(1.08);
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff3f80;
+            animation: floatUp linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heartbeat {
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.35rem; }
+            .photo {
+                width: 190px;
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>For My Berna 💗</h1>
+        <p class="subtitle">A little something just for you...</p>
+
+        <img src="berna.jpg" alt="My Berna" class="photo">
+
+        <h2>
+            I LOVE YOU SO MUCHHH
+            <br>
+            BERNADETTE CABANTOG ❤️
+        </h2>
+
+        <div class="hearts">💗 💕 💖 💕 💗</div>
+
+        <p style="color:#c94b78;">
+            You make my world more beautiful. 
+            I'm so lucky to have you! 🥺
+        </p>
+
+        <button onclick="showLove()">
+            Click Me, Berna 💌
+        </button>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+
+            heart.innerHTML = ["❤️", "💗", "💕", "💖", "💘"][
+                Math.floor(Math.random() * 5)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 25) + "px";
+            heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 9000);
+        }
+
+        setInterval(createHeart, 350);
+
+        function showLove() {
+            alert("I LOVE YOU SO MUCHHH, BERNADETTE CABANTOG!! ❤️🥺💗");
+        }
+    </script>
+
+</body>
+</html>
