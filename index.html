@@ -2,188 +2,517 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Bernadette ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BSOA-3B Stenography Magazine</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <style>
+    :root {
+      --green: #126b43;
+      --green-dark: #084b30;
+      --paper: #fff;
+      --ink: #18352a;
+      --muted: #6b7d74;
+      --line: #dce8e0;
+    }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #ffb6c9, #ffe0eb, #ffb6d5);
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        .container {
-            text-align: center;
-            padding: 35px 25px;
-            width: 90%;
-            max-width: 480px;
-            background: rgba(255, 255, 255, 0.65);
-            border: 2px solid white;
-            border-radius: 30px;
-            box-shadow: 0 10px 40px rgba(255, 70, 130, 0.25);
-            z-index: 2;
-            animation: appear 1.5s ease;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #edf3ef;
+      display: flex;
+      flex-direction: column;
+    }
 
-        h1 {
-            color: #e84378;
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
+    .topbar {
+      min-height: 68px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(20, 60, 40, .05);
+    }
 
-        .subtitle {
-            color: #c94b78;
-            margin-bottom: 22px;
-            font-size: 1rem;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .photo {
-            width: 220px;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 7px solid white;
-            box-shadow: 0 5px 25px #f28aaa;
-            margin-bottom: 22px;
-        }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--green);
+      font-weight: 800;
+    }
 
-        h2 {
-            color: #e52e70;
-            font-size: 1.65rem;
-            line-height: 1.5;
-            margin-bottom: 15px;
-        }
+    .brand strong {
+      display: block;
+      font-size: 14px;
+      letter-spacing: .04em;
+    }
 
-        .hearts {
-            font-size: 28px;
-            letter-spacing: 8px;
-            margin: 15px 0;
-            animation: heartbeat 1.2s infinite;
-        }
+    .brand small {
+      color: var(--muted);
+      font-size: 11px;
+    }
 
-        button {
-            border: none;
-            background: #ff5c93;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 30px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: 0.3s;
-        }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        button:hover {
-            background: #e83272;
-            transform: scale(1.08);
-        }
+    button {
+      border: 1px solid #cbdcd1;
+      border-radius: 9px;
+      background: white;
+      color: var(--green-dark);
+      padding: 10px 14px;
+      min-height: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s ease;
+    }
 
-        .floating-heart {
-            position: absolute;
-            bottom: -50px;
-            color: #ff3f80;
-            animation: floatUp linear infinite;
-            pointer-events: none;
-        }
+    button:hover:not(:disabled) {
+      background: #eaf4ed;
+      border-color: #9cbea8;
+      transform: translateY(-1px);
+    }
 
-        @keyframes floatUp {
-            from {
-                transform: translateY(0) rotate(0deg);
-                opacity: 1;
-            }
-            to {
-                transform: translateY(-110vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
+    button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
 
-        @keyframes heartbeat {
-            50% { transform: scale(1.15); }
-        }
+    .viewer-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 20px;
+      gap: 18px;
+    }
 
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    .viewer-heading {
+      text-align: center;
+    }
 
-        @media (max-width: 480px) {
-            h1 { font-size: 1.6rem; }
-            h2 { font-size: 1.35rem; }
-            .photo {
-                width: 190px;
-                height: 190px;
-            }
-        }
-    </style>
+    .viewer-heading h1 {
+      margin: 0 0 5px;
+      font-size: clamp(20px, 3vw, 27px);
+    }
+
+    .viewer-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .book-stage {
+      width: min(min(76vw, 760px), calc((100vh - 205px) * .707));
+      min-width: min(290px, 100%);
+      aspect-ratio: 210 / 297;
+      position: relative;
+      background: var(--paper);
+      border: 1px solid #d6e2da;
+      border-radius: 4px 12px 12px 4px;
+      box-shadow: 0 18px 48px rgba(23, 59, 39, .17), 5px 0 0 #e2e9e4;
+      overflow: hidden;
+      transform-origin: left center;
+    }
+
+    .book-stage::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0 auto 0 0;
+      width: 10px;
+      background: linear-gradient(90deg, rgba(0,0,0,.11), transparent);
+      pointer-events: none;
+    }
+
+    .page-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: white;
+      opacity: 1;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .page-image.turning {
+      opacity: .2;
+      transform: translateX(8px);
+    }
+
+    .page-error {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      padding: 28px;
+      text-align: center;
+      background: white;
+      color: var(--muted);
+    }
+
+    .page-error strong {
+      color: var(--ink);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .primary {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .primary:hover:not(:disabled) {
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .counter {
+      min-width: 92px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      .brand strong {
+        font-size: 11px;
+      }
+
+      .toolbar button {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .viewer-wrap {
+        padding: 22px 10px 16px;
+        gap: 14px;
+      }
+
+      .book-stage {
+        width: min(92vw, calc((100vh - 230px) * .707));
+      }
+
+      .controls {
+        gap: 7px;
+      }
+
+      .controls button {
+        padding: 9px 11px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <div class="container">
-        <h1>For My Berna 💗</h1>
-        <p class="subtitle">A little something just for you...</p>
+  <header class="topbar">
 
-        <img src="berna.jpg" alt="My Berna" class="photo">
+    <div class="brand">
 
-        <h2>
-            I LOVE YOU SO MUCHHH
-            <br>
-            BERNADETTE CABANTOG ❤️
-        </h2>
+      <div class="brand-mark" aria-hidden="true">
+        CVSU
+      </div>
 
-        <div class="hearts">💗 💕 💖 💕 💗</div>
+      <div>
+        <strong>BSOA-3B</strong>
+        <small>Stenography Magazine</small>
+      </div>
 
-        <p style="color:#c94b78;">
-            You make my world more beautiful. 
-            I'm so lucky to have you! 🥺
-        </p>
-
-        <button onclick="showLove()">
-            Click Me, Berna 💌
-        </button>
     </div>
 
-    <script>
-        function createHeart() {
-            const heart = document.createElement("div");
-            heart.classList.add("floating-heart");
+    <div class="toolbar">
+      <button id="fullscreenBtn" type="button" title="Toggle fullscreen">
+        ⛶ Fullscreen
+      </button>
+    </div>
 
-            heart.innerHTML = ["❤️", "💗", "💕", "💖", "💘"][
-                Math.floor(Math.random() * 5)
-            ];
+  </header>
 
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.fontSize = (15 + Math.random() * 25) + "px";
-            heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+  <main class="viewer-wrap">
 
-            document.body.appendChild(heart);
+    <div class="viewer-heading">
+      <h1>Stenography Magazine</h1>
+      <p>Use the navigation buttons to browse the pages.</p>
+    </div>
 
-            setTimeout(() => heart.remove(), 9000);
+    <section
+      class="book-stage"
+      id="bookStage"
+      aria-label="Magazine page viewer"
+    >
+
+      <img
+        id="pageImage"
+        class="page-image"
+        src="page1.jpg"
+        alt="Magazine page 1"
+      >
+
+      <div class="page-error" id="pageError">
+        <strong>Page image not found</strong>
+        <span id="errorMessage">
+          Make sure the image file is in the same folder as this HTML file.
+        </span>
+      </div>
+
+    </section>
+
+    <nav class="controls" aria-label="Magazine navigation">
+
+      <button id="firstBtn" type="button" title="First page">
+        |‹ First
+      </button>
+
+      <button id="prevBtn" type="button">
+        ← Previous
+      </button>
+
+      <span class="counter" id="pageCounter" aria-live="polite">
+        Page 1 of 1
+      </span>
+
+      <button id="nextBtn" class="primary" type="button">
+        Next →
+      </button>
+
+      <button id="lastBtn" type="button" title="Last page">
+        Last ›|
+      </button>
+
+    </nav>
+
+    <div class="hint">
+      Keyboard shortcuts: ← Previous page · → Next page · F Fullscreen
+    </div>
+
+  </main>
+
+  <script>
+
+    /*
+      IMPORTANT:
+
+      1. Put this HTML file and your page images in the same folder.
+      2. Name your images page1.jpg, page2.jpg, page3.jpg, etc.
+      3. Set TOTAL_PAGES to your actual number of magazine pages.
+    */
+
+    const TOTAL_PAGES = 10;
+
+    const pageFiles = Array.from(
+      { length: TOTAL_PAGES },
+      (_, i) => `page${i + 1}.jpg`
+    );
+
+    let currentPage = 1;
+    let availablePages = pageFiles.length;
+
+    const pageImage = document.getElementById('pageImage');
+    const pageCounter = document.getElementById('pageCounter');
+    const pageError = document.getElementById('pageError');
+    const errorMessage = document.getElementById('errorMessage');
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const firstBtn = document.getElementById('firstBtn');
+    const lastBtn = document.getElementById('lastBtn');
+
+    const bookStage = document.getElementById('bookStage');
+
+    function updateControls() {
+
+      pageCounter.textContent =
+        `Page ${currentPage} of ${availablePages}`;
+
+      prevBtn.disabled = currentPage <= 1;
+      firstBtn.disabled = currentPage <= 1;
+
+      nextBtn.disabled = currentPage >= availablePages;
+      lastBtn.disabled = currentPage >= availablePages;
+
+    }
+
+    function showPage(pageNumber) {
+
+      const target = Math.max(
+        1,
+        Math.min(pageNumber, availablePages)
+      );
+
+      const file = pageFiles[target - 1];
+
+      pageImage.classList.add('turning');
+
+      const probe = new Image();
+
+      probe.onload = () => {
+
+        currentPage = target;
+
+        pageImage.src = file;
+        pageImage.alt = `Magazine page ${currentPage}`;
+
+        pageError.style.display = 'none';
+        pageImage.style.display = 'block';
+
+        updateControls();
+
+        requestAnimationFrame(() => {
+          pageImage.classList.remove('turning');
+        });
+
+      };
+
+      probe.onerror = () => {
+
+        pageImage.classList.remove('turning');
+
+        if (target === 1) {
+
+          pageImage.style.display = 'none';
+          pageError.style.display = 'flex';
+
+          errorMessage.textContent =
+            `Could not load ${file}. Place page1.jpg beside this HTML file.`;
+
+        } else {
+
+          availablePages = Math.max(1, target - 1);
+
+          if (currentPage > availablePages) {
+            currentPage = availablePages;
+          }
+
+          updateControls();
+
         }
 
-        setInterval(createHeart, 350);
+      };
 
-        function showLove() {
-            alert("I LOVE YOU SO MUCHHH, BERNADETTE CABANTOG!! ❤️🥺💗");
+      probe.src = file;
+
+    }
+
+    // Navigation buttons
+
+    prevBtn.addEventListener('click', () => {
+      showPage(currentPage - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      showPage(currentPage + 1);
+    });
+
+    firstBtn.addEventListener('click', () => {
+      showPage(1);
+    });
+
+    lastBtn.addEventListener('click', () => {
+      showPage(availablePages);
+    });
+
+    // Fullscreen button
+
+    document
+      .getElementById('fullscreenBtn')
+      .addEventListener('click', async () => {
+
+        try {
+
+          if (!document.fullscreenElement) {
+            await bookStage.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+
+        } catch (error) {
+
+          console.error(
+            'Fullscreen is not available:',
+            error
+          );
+
         }
-    </script>
+
+      });
+
+    // Keyboard navigation
+
+    document.addEventListener('keydown', (event) => {
+
+      if (event.key === 'ArrowRight') {
+        showPage(currentPage + 1);
+      }
+
+      if (event.key === 'ArrowLeft') {
+        showPage(currentPage - 1);
+      }
+
+      if (
+        event.key.toLowerCase() === 'f' &&
+        !event.ctrlKey &&
+        !event.metaKey
+      ) {
+
+        document
+          .getElementById('fullscreenBtn')
+          .click();
+
+      }
+
+    });
+
+    // Initialize magazine
+
+    updateControls();
+    showPage(1);
+
+  </script>
 
 </body>
 </html>
